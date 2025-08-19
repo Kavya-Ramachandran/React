@@ -1,0 +1,28 @@
+.page{
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    height: 100vh;
+}
+
+h5{
+    color: rgb(83, 103, 83);
+}
+h2{
+    color:rgb(83, 103, 83);
+}
+p{
+    color:rgb(83, 103, 83);
+}
+button{
+    background-color:rgb(83, 103, 83); 
+    padding: 10px;
+    
+}
+.right-grid{
+    padding: 20px;
+
+}
+
+.left-grid{
+    padding:20px;
+}
