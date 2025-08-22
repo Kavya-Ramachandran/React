@@ -40,44 +40,44 @@ const Toggle = () => {
 
 export default Toggle
 
-import React from 'react'
-import { useState } from 'react';
+// import React from 'react'
+// import { useState } from 'react';
 
-const Toggle = () => {
-    const[isLoggedIn,setisLoggedIn]=useState(false);
+// const Toggle = () => {
+//     const[isLoggedIn,setisLoggedIn]=useState(false);
     
-    const handleLogin=()=>{
-        setisLoggedIn(!isLoggedIn);
-    }
-  return (
-    <>
-    <div>
-      <h1>{isLoggedIn?"Welcome to the page":"Please Log in"}</h1>
-      <button onClick={handleLogin}>{isLoggedIn?"logout":"login"}</button>
-    </div>
-    <Nextcomponent/>
-    </>
-  )
-}
+//     const handleLogin=()=>{
+//         setisLoggedIn(!isLoggedIn);
+//     }
+//   return (
+//     <>
+//     <div>
+//       <h1>{isLoggedIn?"Welcome to the page":"Please Log in"}</h1>
+//       <button onClick={handleLogin}>{isLoggedIn?"logout":"login"}</button>
+//     </div>
+//     <Nextcomponent/>
+//     </>
+//   )
+// }
 
-export default Toggle
+// export default Toggle
 
 
-const Nextcomponent = () => {
-    const [State,setState]=useState('');
-    const handleevent=(e)=>{
+// const Nextcomponent = () => {
+//     const [State,setState]=useState('');
+//     const handleevent=(e)=>{
         
-        setState(e.target.value);
-    }
+//         setState(e.target.value);
+//     }
 
-  return (
-    <div>
-      <h3>It is for entering input as text</h3>
-      <input type="text" value={State} onChange={handleevent}></input>
-      <p>Your content is:{State}</p>
-    </div>
-  )
-}
+//   return (
+//     <div>
+//       <h3>It is for entering input as text</h3>
+//       <input type="text" value={State} onChange={handleevent}></input>
+//       <p>Your content is:{State}</p>
+//     </div>
+//   )
+// }
 
 
 
