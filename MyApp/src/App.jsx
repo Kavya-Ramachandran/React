@@ -11,8 +11,14 @@ import Table from './applcation/Hooks/Table'
 import Usememo from './applcation/Hooks/Usememo'
 import Usecallback from './applcation/Hooks/Usecallback'
 import ProductList from './applcation/Hooks/ProductList'
+import File from './components/component/File'
+import RegisterForm from './components/RegisterForm'
+import Useref from './applcation/Hooks/Useref'
+import Useid from './applcation/Hooks/Useid'
+
 
 const App = () => {
+
   return (
     <div className='app'>
       {/* <Header/>
@@ -29,7 +35,13 @@ const App = () => {
        {/* <Table/> */}
        {/* <Usememo/> */}
        {/* <Usecallback/> */}   
-     <ProductList/>
+     {/* <ProductList/> */}
+     {/* <File/> */}
+     {/* <RegisterForm/> */}
+     {/* <Useref/> */}
+     
+ {/* <Tictactoe/>   */}
+ <Useid/>
     </div>
   )
 }
