@@ -1,49 +1,34 @@
-import React from 'react'
-import Header from './applcation/Header'
-import Grid from './components/Grid'
-import Message from './conditional rendering/message'
-import Content from './applcation/Content'
-import Footer from './applcation/Footer'
-import Toggle from './applcation/Toggle'
-import Usestate from './applcation/Hooks/Usestate'
-import Useeffect from './applcation/Hooks/useeffect'
-import Table from './applcation/Hooks/Table'
-import Usememo from './applcation/Hooks/Usememo'
-import Usecallback from './applcation/Hooks/Usecallback'
-import ProductList from './applcation/Hooks/ProductList'
-import File from './components/component/File'
-import RegisterForm from './components/RegisterForm'
-import Useref from './applcation/Hooks/Useref'
-import Useid from './applcation/Hooks/Useid'
-
-
-const App = () => {
-
+import React, { Profiler, StrictMode } from 'react';
+import { BrowserRouter as Router, Routes, Route, Link, BrowserRouter } from 'react-router-dom';
+import { CartProvider } from './ContextApi/CartContext';
+import Home from './ContextApi/Home';
+import CartPage from './ContextApi/Cartpage';
+import './ContextApi/header.css'
+import Layout from './ContextApi/Layout';
+import Usecontext from './applcation/Hooks/Usecontext';
+export default function App() {
   return (
-    <div className='app'>
-      {/* <Header/>
-      <Grid/>
-       
-        <Message/>
-       <Header/>
-       <Content/>
-       <Footer/>
-       <Usestate/> 
-       <Toggle/>*/}
-       {/* <Toggle/> */}
-       {/* <Useeffect/> */}
-       {/* <Table/> */}
-       {/* <Usememo/> */}
-       {/* <Usecallback/> */}   
-     {/* <ProductList/> */}
-     {/* <File/> */}
-     {/* <RegisterForm/> */}
-     {/* <Useref/> */}
-     
- {/* <Tictactoe/>   */}
- <Useid/>
-    </div>
-  )
-}
+    <CartProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<Layout/>}>
+            <Route path="/" element={<Home />} />
+            <Route path="/cart" element={<CartPage />} />
+          </Route>
+          <Route path='/Hook' element={Usecontext}/>
 
-export default App
+          <Route path="/error-boundary" element={<ErrorBoundaries/>} />
+          <Route path="/fragments" element={<Fragments />} />
+          
+          <Route path="/portals" element={<Portals />} />
+          <Route path="/profiler" element={<Profiler />} />
+          <Route path="/react-without-jsx" element={<ReactWithoutjsx />} />
+          <Route path="/strict-mode" element={<StrictMode />} />
+          <Route path="/uncontrolled" element={<Uncontrolled />} />
+
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
+    
+  );
+}

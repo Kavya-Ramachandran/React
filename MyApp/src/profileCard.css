@@ -1,0 +1,71 @@
+.list{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap:20px;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.card{
+    background-color: powderblue;
+    border-radius: 5 px;
+    text-align: center;
+    
+    padding-top: 30px;
+  
+    box-shadow: 0px 10px 20px 10px rgba(0,0,0,0.75);
+    position: relative;
+
+}
+.pro{
+    position: absolute;
+    top: 40px;
+    left: 10px;
+    border-radius: 3 px;
+
+
+}
+.online{
+    background-color: green;
+}
+.offline{background-color: yellow;
+}
+
+.image{
+    border-radius: 50%;
+    border:3px solid blue;
+    padding: 7px;
+}
+
+
+.buttons{
+    display: flex;
+    justify-content: center;
+    gap:10px;
+}
+button{
+    background-color: antiquewhite;
+    padding: 10px 25px;
+
+}
+.Skill{
+     background-color: rgb(42, 129, 129);
+text-align: left;
+margin-top: 15px;
+padding: 15px;
+}
+.Skill ul{
+    list-style-type: none;           
+    margin:0;
+    padding:0;
+}
+.Skill ul li{
+
+    border:1px solid ;
+    display: inline-block;
+    border-radius: 2px;
+    padding: 7px;
+    margin: 0 7px 7px 0;
+    gap: 10px;
+}
+
