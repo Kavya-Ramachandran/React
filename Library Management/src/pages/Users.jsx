@@ -11,7 +11,7 @@ const Users = () => {
     name: "",
     email: "",
     password: "",
-    role_id: ""
+    role_id: "" 
   });
   const [editingId, setEditingId] = useState(null);
   const [errorMsg, setErrorMsg] = useState("");
@@ -74,7 +74,7 @@ const Users = () => {
       name: user.name,
       email: user.email,
       password: user.password,
-      role_id: user.role_id || ""
+      role_id: user.role_id 
     });
     setErrorMsg("");
   };
@@ -143,7 +143,9 @@ const Users = () => {
           </tr>
         </thead>
         <tbody>
-          {users.length === 0 && <tr><td colSpan="4">No users found</td></tr>}
+          {users.length === 0 && <tr>
+            <td colSpan="4">No users found</td>
+            </tr>}
           {users.map((u) => (
             <tr key={u._id}>
               <td>{u.name}</td>

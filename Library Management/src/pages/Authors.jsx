@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import api from "../api/axiosConfig";
+import page from '../assets/styles/page.css'
 
 const Authors = () => {
   const [authors, setAuthors] = useState([]);

@@ -1,24 +1,76 @@
-import React, { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect, useState } from "react";
 import api from "../api/axiosConfig";
+import "../assets/styles/dashboard.css";
 
 const Dashboard = () => {
-  const navigate = useNavigate();
+  const [stats, setStats] = useState({
+    users: 0,
+    roles: 0,
+    books: 0,
+    authors: 0,
+    categories: 0,
+    history: 0,
+  });
 
   useEffect(() => {
-    const checkAdmin = async () => {
+    const fetchStats = async () => {
       try {
-        const res = await api.get("/dashboard");
-        console.log(res.data.message);
+        const [usersRes, rolesRes, booksRes, authorsRes, categoriesRes, historyRes] = await Promise.all([
+          api.get("/users"),
+          api.get("/roles"),
+          api.get("/books"),
+          api.get("/authors"),
+          api.get("/categories"),
+          api.get("/history"),
+        ]);
+
+        setStats({
+          users: usersRes.data.length,
+          roles: rolesRes.data.length,
+          books: booksRes.data.length,
+          authors: authorsRes.data.length,
+          categories: categoriesRes.data.length,
+          history: historyRes.data.length,
+        });
       } catch (err) {
-        alert("Access denied. Only admins can access dashboard.");
-        navigate("/"); 
+        console.error("Failed to fetch dashboard stats:", err);
       }
     };
-    checkAdmin();
-  }, [navigate]);
 
-  return <div className="page"><h2>Admin Dashboard</h2></div>;
+    fetchStats();
+  }, []);
+
+  return (
+    <div className="page">
+      <h2>Admin Dashboard</h2>
+      <div className="dashboard-cards">
+        <div className="card">
+          <h3>Users</h3>
+          <p>{stats.users}</p>
+        </div>
+        <div className="card">
+          <h3>Roles</h3>
+          <p>{stats.roles}</p>
+        </div>
+        <div className="card">
+          <h3>Books</h3>
+          <p>{stats.books}</p>
+        </div>
+        <div className="card">
+          <h3>Authors</h3>
+          <p>{stats.authors}</p>
+        </div>
+        <div className="card">
+          <h3>Categories</h3>
+          <p>{stats.categories}</p>
+        </div>
+        <div className="card">
+          <h3>History</h3>
+          <p>{stats.history}</p>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Dashboard;

@@ -1,62 +1,54 @@
 import React, { useState } from "react";
+import api from "../api/axiosConfig";
 import { useNavigate } from "react-router-dom";
-import { loginUser } from "../services/loginService"; 
+import "../assets/styles/login.css";
 
 const Login = () => {
-  const navigate = useNavigate();
-  const [formData, setFormData] = useState({ name: "", password: "" });
+  const [name, setName] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  const handleSubmit = async (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
-    setLoading(true);
 
     try {
-      const res = await loginUser(formData);
+      const res = await api.post("/api/login", { name, password });
+      const { token, role } = res.data;
+      localStorage.setItem("token", token);
+      localStorage.setItem("role", role);
 
-      if (res?.token) {
-        localStorage.setItem("token", res.token); 
-        navigate("/authors"); 
-      } else {
-        setError("Invalid response from server");
-      }
+      if (role === "admin") navigate("/dashboard");
+      else navigate("/authors");
     } catch (err) {
-      setError(err.response?.data?.message || "Login failed, please try again.");
-    } finally {
-      setLoading(false);
+      setError(err.response?.data?.message || "Login failed");
     }
   };
 
   return (
-    <div className="page" style={{ maxWidth: "400px", marginTop: "50px" }}>
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Username"
-          name="name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          name="password"
-          value={formData.password}
-          onChange={handleChange}
-          required
-        />
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
-      </form>
-      {error && <p style={{ color: "red" }}>{error}</p>}
+    <div className="login-page">
+      <div className="login-box">
+        <h2>Login</h2>
+        <form onSubmit={handleLogin}>
+          <input
+            type="text"
+            placeholder="Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit">Login</button>
+        </form>
+        {error && <p className="error">{error}</p>}
+      </div>
     </div>
   );
 };

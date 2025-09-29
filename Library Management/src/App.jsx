@@ -1,7 +1,6 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Users from "./pages/Users";
@@ -10,41 +9,31 @@ import Books from "./pages/Books";
 import Authors from "./pages/Authors";
 import Categories from "./pages/Categories";
 import History from "./pages/History";
+import ProtectedRoute from "./components/ProtectedRoute";
 
-
-const App = () => {
+export const App=()=>{
   return (
     <Router>
       <Navbar />
       <Routes>
-        <Route path="/login" element={
-            <Login />
-            } />
-        <Route path="/" element={
-            <ProtectedRoute><Dashboard /></ProtectedRoute>
-            } />
-        <Route path="/users" element={
-            <ProtectedRoute><Users /></ProtectedRoute>
-            } />
-        <Route path="/roles" element={
-            <ProtectedRoute><Roles /></ProtectedRoute>
-            } />
-        <Route path="/books" element={
-            <ProtectedRoute><Books /></ProtectedRoute>
-            } />
-        <Route path="/authors" element={
-            <ProtectedRoute><Authors /></ProtectedRoute>
-            } />
-        <Route path="/categories" element={
-            <ProtectedRoute><Categories /></ProtectedRoute>
-            } />
-        <Route path="/history" element={
-            <ProtectedRoute><History /></ProtectedRoute>
-            } />
-            
+        <Route path="/login" element={<Login />} />
+
+        <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/users" element={<Users />} />
+          <Route path="/roles" element={<Roles />} />
+        </Route>
+
+        <Route element={<ProtectedRoute allowedRoles={["admin", "user"]} />}>
+          <Route path="/books" element={<Books />} />
+          <Route path="/authors" element={<Authors />} />
+          <Route path="/categories" element={<Categories />} />
+          <Route path="/history" element={<History />} />
+        </Route>
+
+        <Route path="/" element={<Navigate to="/login" />} />
       </Routes>
     </Router>
   );
-};
+}
 
-export default App;

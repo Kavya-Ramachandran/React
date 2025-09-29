@@ -1,39 +1,52 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import "../assets/styles/navbar.css";
 
 const Navbar = () => {
+  const role = localStorage.getItem("role");
+  const token = localStorage.getItem("token");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    console.log("role:", role);
+    console.log("token:", token);
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
-    navigate("/"); 
+    localStorage.removeItem("role");
+    navigate("/login");
   };
 
   return (
-    <nav>
-      <Link to="/authors">Authors</Link> | 
-      <Link to="/books">Books</Link> | 
-      <Link to="/categories">Categories</Link> | 
-      <Link to="/history">History</Link> | 
-      <Link to="/users">Users</Link> | 
-      <Link to="/roles">Roles</Link> | 
-      <button
-        onClick={handleLogout}
-        style={{
-          backgroundColor: "#f44336",
-          color: "#fff",
-          border: "none",
-          padding: "5px 10px",
-          borderRadius: "4px",
-          cursor: "pointer",
-          marginLeft: "10px"
-        }}
-      >
-        Logout
-      </button>
+    <nav className="navbar">
+      <div className="navbar-logo">
+        <Link to="/">Library System</Link>
+      </div>
+
+      {token && role && (
+        <>
+          <ul className="navbar-links">
+            {role === "admin" && (
+              <>
+                <li><Link to="/dashboard">Dashboard</Link></li>
+                <li><Link to="/users">Users</Link></li>
+                <li><Link to="/roles">Roles</Link></li>
+              </>
+            )}
+            <li><Link to="/books">Books</Link></li>
+            <li><Link to="/authors">Authors</Link></li>
+            <li><Link to="/categories">Categories</Link></li>
+            <li><Link to="/history">History</Link></li>
+          </ul>
+
+          <button className="logout-btn" onClick={handleLogout}>
+            Logout
+          </button>
+        </>
+      )}
     </nav>
   );
 };
 
 export default Navbar;
-  
