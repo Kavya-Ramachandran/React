@@ -42,7 +42,7 @@ module.exports = {
     },
     devServer: {
         static: path.join(__dirname, "dist"),
-        port: 3000,
+        port: 5000,
         open: true,
         historyApiFallback: true,
         hot: true
