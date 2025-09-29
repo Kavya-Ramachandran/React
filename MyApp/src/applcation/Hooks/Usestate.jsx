@@ -9,9 +9,6 @@ const Usestate = () => {
     // x=x+1;
     console.log(state);
     setState((prev) => prev + 1)
-
-
-
   }
 
   return (
