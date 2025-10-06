@@ -9,6 +9,8 @@ body {
 .header {
   background: #333;
   padding: 15px;
+  color: white;
+  font-size: 30px;
   display: flex;
   justify-content: center;
   gap: 20px;
@@ -30,31 +32,34 @@ body {
 }
 
 .nav > li>a:hover{
-    color: green;
+    color: rgb(52, 24, 24);
 }
 
-.product-grid {
+.products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 25px;
   padding: 25px;
 }
 
-.product-card {
+.products-card {
   background: #fff;
   padding: 20px;
   border-radius: 6px;
   text-align: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
-.product-card img {
-  height: 150px;
+.products-card img {
+  height: 100px;
   object-fit: contain;
   margin-bottom: 15px;
 }
 
-.product-card button {
+.products-card button {
   background: #4caf50;
   color: #fff;
   border: none;
@@ -64,7 +69,7 @@ body {
   transition: background 0.3s;
 }
 
-.product-card button:hover {
+.products-card button:hover {
   background: #45a049;
 }
 
@@ -84,14 +89,14 @@ body {
 
 .cart-item img {
   height: 80px;
-  object-fit: contain;
+  object-fit: cover;
   border-radius: 4px;
 }
-.cart-actions {
+.cart-buttons {
   margin-top: 10px;
 }
 
-.cart-actions button {
+.cart-buttons button {
   margin-right: 10px;
   padding: 5px 10px;
   background: #eee;
@@ -100,11 +105,15 @@ body {
   cursor: pointer;
 }
 
-.cart-actions button:hover {
+.cart-buttons button:hover {
   background: #ddd;
 }
 
 .cart-item h4 {
   margin: 0;
+}
+.nav-link.active {
+    color: black;
+    font-weight: bold;
 }
 
