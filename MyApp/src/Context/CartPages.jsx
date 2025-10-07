@@ -1,13 +1,14 @@
 import React, { useContext } from 'react'
 import { CartContext } from './cart';
 import emptycart from '../assets/emptycart.png';
+import './cartpage.css'
 
 
 
 export function CartPages(){
     const{cartItems,removeFromCart,increasequantity,decreaseQuantity,getTotal,setCartItems}=useContext(CartContext);
     if(cartItems.length===0){
-        return <img src={emptycart} alt='Your Cart is empty' style={{transform:"translate(185%,50%)"}}></img>
+        return <img src={emptycart} alt='Your Cart is empty' style={{transform:"translate(190%,50%)"}}></img>
     }
 const handlePlaceOrder = () => {
         const isConfirmed = window.confirm("Are you sure you want to place the order?");
@@ -37,7 +38,7 @@ const handlePlaceOrder = () => {
         ))}  
         <h2>Total:{getTotal().toFixed(2)}</h2> 
 
-        <button onClick={()=>handlePlaceOrder()}>Place Order</button>
+        <button className='placeorder-btn' onClick={()=>handlePlaceOrder()}>Place Order</button>
   
 
     </div>

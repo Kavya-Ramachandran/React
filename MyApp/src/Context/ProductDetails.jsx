@@ -29,8 +29,12 @@ const ProductDetails = () => {
   };
 
   const handleBuyNow=(i)=>{
-        alert (`The item ${i.title} for $${i.price * i.quantity}`)
+        const isConfirmed = window.confirm(`Are you sure you want to place the order for the ${i.title} and the price is${i.price} `);
+        if (isConfirmed) {
+            alert(`Your order is placed!`);
+        }
     }
+    
   return (
     <div className="product-details">
       <h1>{product.title}</h1>
@@ -56,15 +60,15 @@ const ProductDetails = () => {
           <p><small>{new Date(review.date).toLocaleDateString()}</small></p>
         </div>
       ))}
-
+<div className="two-btn">
       <button
         className={`add-to-cart-btn ${added || isPresent ? 'added' : ''}`}
         onClick={handleButtonClick}
       >
         {added || isPresent ? "Product Added" : "Add to Cart"}
       </button>
-      <button onClick={()=>handleBuyNow(i)}>Buy Now</button>
-
+      <button className="buynow" onClick={()=>handleBuyNow(product)}>Buy Now</button>
+</div>
     </div>
   );
 };
