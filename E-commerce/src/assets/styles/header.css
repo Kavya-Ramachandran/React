@@ -1,0 +1,123 @@
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: grey;
+    color: white;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.header-nav {
+    display: flex;
+    gap: 15px;
+}
+
+
+.nav-link {
+    color: white;
+    text-decoration: none;
+    
+}
+
+.nav-link.active {
+    font-weight: bold;
+    color: black;
+}
+
+.cart-badge {
+    background-color: red;
+    color: white;
+    font-size: 12px;
+    padding: 2px 5px;
+    border-radius: 50%;
+    margin-left: 5px;
+}
+
+.user-info {
+    margin-left: 10px;
+}
+
+.logout-btn {
+    margin-right: 10px;
+    padding: 5px 10px;
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;    
+}
+
+.avatar-container {
+    position: relative;
+    display: inline-block;
+}
+
+.user-avatar {
+    width: 35px;
+    height: 35px;
+    background-color: black;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 16px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 45px;
+    right: 0;
+    background-color: rgb(238, 233, 233);
+    border: 1px solid #ccc;
+    padding: 10px;
+    min-width: 150px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border-radius: 5px;
+    z-index: 1000;
+    color: black;
+}
+
+.user-dropdown p {
+    margin: 5px 0;
+}
+
+.user-dropdown button {
+    width: 100%;
+    padding: 5px;
+    margin-top: 5px;
+    background-color: #ff4d4d;
+    color: black;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.signing {
+display :flex;
+gap: 10px;  
+}
+
+
+.btn-link {
+    padding: 6px 12px;
+    background-color:rgb(46, 44, 44);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-link:hover {
+    background-color: #45a049;
+}

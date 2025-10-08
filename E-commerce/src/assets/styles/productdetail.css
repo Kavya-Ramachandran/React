@@ -1,0 +1,121 @@
+
+.product-details {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fdfdfd;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: 'Arial', sans-serif;
+}
+
+.product-details h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.product-image {
+  width: 100%;
+  max-width: 400px;
+  display: block;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+.product-details p {
+  font-size: 16px;
+  margin: 5px 0;
+  color: #555;
+}
+
+.product-details ul {
+  list-style-type: disc;
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.product-details ul li {
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.review-card {
+  border: 1px solid #ddd;
+  padding: 10px 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  background-color: #fafafa;
+}
+
+.review-card p {
+  margin: 3px 0;
+  font-size: 14px;
+  color: #444;
+}
+
+.review-card small {
+  color: #999;
+}
+
+.add-to-cart-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: grey;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+  background-color: #0056b3;
+}
+
+.add-to-cart-btn.added {
+  background-color: #28a745; 
+}
+
+.product-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.product-tags li {
+  list-style: none;
+  background-color: #e0f0ff;
+  color: #007bff;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.3s, color 0.3s;
+  cursor: default;
+}
+
+.product-tags li:hover {
+  background-color: #007bff;
+  color: white;
+}
+.two-btn{
+  display:flex;
+  gap:15px;
+}
+.buynow{
+   margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: grey;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
