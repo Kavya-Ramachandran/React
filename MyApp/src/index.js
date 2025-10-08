@@ -1,5 +1,11 @@
 import React from "react";
-import {createRoot} from 'react-dom/client'
-import App from "./App";
+import { createRoot } from 'react-dom/client'
+import { App } from "./App";
+import { CartProvider } from "./Context/cart";
 const root = createRoot(document.getElementById("root"));
-root.render(<App/>);
+root.render(
+    <CartProvider>
+        <App />
+    </CartProvider>
+
+);
