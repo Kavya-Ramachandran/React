@@ -1,6 +1,8 @@
+import { API } from "../constants/api";
+
 export const fetchAllProductsService = async () => {
   try {
-    const response = await fetch('https://dummyjson.com/products?limit=194');
+    const response = await fetch(API.PRODUCTS);
     const data = await response.json();
     console.log(data,"products");
     

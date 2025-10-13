@@ -22,7 +22,7 @@ export const increaseQuantityService = (id, setCartItems) => {
             i.id === id ? { ...i, quantity: i.quantity + 1 } : i))
 }
 
-export const decreaseQuantityService = (id,setCartItems) => {
+export const decreaseQuantityService = (id, setCartItems) => {
     setCartItems((prev) =>
         prev.map((i) =>
             i.id === id ? { ...i, quantity: i.quantity - 1 } : i).filter((i) => i.quantity > 0))

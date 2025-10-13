@@ -1,5 +1,5 @@
 import React from 'react'
-import HeaderPage from './HeaderPage'
+import HeaderPage from '../components/HeaderPage'
 import { Outlet } from 'react-router-dom'
 import '../assets/styles/header.css'
 

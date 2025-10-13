@@ -1,8 +1,9 @@
 import axios from 'axios';
+import { API } from '../constants/api';
 
 export const loginUserService = async (username, password) => {
     try {
-        const response = await axios.post('https://dummyjson.com/user/login', { username, password, expiresInMins: 30 });
+        const response = await axios.post(API.LOGIN, { username, password, expiresInMins: 30 });
         return response.data;
     } catch (err) {
         throw err.response?.data || err;
@@ -11,7 +12,7 @@ export const loginUserService = async (username, password) => {
 
 export const signupUserService = async (payload) => {
     try {
-        const response = await axios.post('https://dummyjson.com/users/add', payload);
+        const response = await axios.post(API.SIGNUP, payload);
         return response.data;
     } catch (err) {
         throw err.response?.data || err;

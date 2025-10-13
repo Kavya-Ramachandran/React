@@ -1,15 +1,13 @@
+
 import axios from 'axios';
+import { API } from '../constants/api';
 
-const userId = sessionStorage.getItem('userId');
-
-export const placeOrderService=async () => {
+export const placeOrderService = async () => {
     try {
-        const response=await axios.get(`https://dummyjson.com/users/${userId}`);
-        console.log(response.data.address,"address");
-                
+        const userId = sessionStorage.getItem('userId');
+        const response = await axios.get(API.GET_USER(userId));
         return response.data.address;
-    } catch (error) 
-    {
-        throw error.response?.data||error;       
-    }    
-}
+    } catch (error) {
+        throw error.response?.data || error;
+    }
+};

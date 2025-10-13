@@ -10,8 +10,7 @@ const reducer = (state, action) => {
         case "SET_ADDRESSES":
             return { ...state, addresses: action.payload };
         case "ADD_ADDRESS":
-            return {
-                ...state,
+            return { ...state,
                 addresses: state.addresses.map(addr => ({ ...addr, active: false }))
                     .concat({ ...action.payload, active: true }),
                 showNewAddressForm: false,
@@ -27,7 +26,7 @@ const reducer = (state, action) => {
             };
         case "TOGGLE_FORM":
             return { ...state, showNewAddressForm: !state.showNewAddressForm };
-        case "SET_FORM_DATA":
+        case "SETFORMDATA":
             return { ...state, formData: { ...state.formData, ...action.payload } };
         default:
             return state;
@@ -59,7 +58,9 @@ const PlaceOrderPage = () => {
     };
 
     const handleSaveAddress = () => {
-        const newAddress = { id: id + "-" + Date.now(), ...state.formData };
+        console.log(id,"userid");
+        
+        const newAddress = {id:`${ id}${Date.now()}`, ...state.formData };
         dispatch({ type: "ADD_ADDRESS", payload: newAddress });
     };
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginUserService } from '../services/authService';
 import '../assets/styles/login.css';
+import { STORAGE_KEYS } from '../constants/api';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -20,11 +21,11 @@ const Login = () => {
 
     try {
       const data = await loginUserService(formData.username, formData.password);
-      sessionStorage.setItem("accessToken", data.accessToken);
-      sessionStorage.setItem("refreshToken", data.refreshToken);
-      sessionStorage.setItem("username", data.username);
-      sessionStorage.setItem("email", data.email);
-      sessionStorage.setItem("userId", data.id);
+      sessionStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, data.accessToken);
+      sessionStorage.setItem(STORAGE_KEYS.REFRESH_TOKEN, data.refreshToken);
+      sessionStorage.setItem(STORAGE_KEYS.USERNAME, data.username);
+      sessionStorage.setItem(STORAGE_KEYS.EMAIL, data.email);
+      sessionStorage.setItem(STORAGE_KEYS.USER_ID, data.id);
 
       setSuccess(`Welcome back, ${data.username}!`);
       setError({});
