@@ -2,16 +2,17 @@ import React, { useContext, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { CartContext } from '../context/CartContext';
 import '../assets/styles/header.css';
+import { STORAGE_KEYS } from '../constants/api';
 
 const HeaderPage = () => {
     const { cartItems } = useContext(CartContext);
     const navigate = useNavigate();
-    const username = sessionStorage.getItem("username");
-    const email = sessionStorage.getItem("email"); 
+    const username = sessionStorage.getItem(STORAGE_KEYS.USERNAME);
+    const email = sessionStorage.getItem(STORAGE_KEYS.EMAIL); 
     const [showDropdown, setShowDropdown] = useState(false);
 
     const handleLogout = () => {
-        ["accessToken","refreshToken","userId","username","email"].forEach(k => sessionStorage.removeItem(k));
+        [STORAGE_KEYS.ACCESS_TOKEN,STORAGE_KEYS.REFRESH_TOKEN,STORAGE_KEYS.USER_ID,STORAGE_KEYS.USERNAME,STORAGE_KEYS.EMAIL].forEach(k => sessionStorage.removeItem(k));
         navigate('/login');
     }
 

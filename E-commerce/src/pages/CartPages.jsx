@@ -1,7 +1,7 @@
 import React, { useContext } from 'react';
 import { CartContext } from '../context/CartContext';
 import emptycart from '../assets/emptycart.png';
-import { addToCartService, removeFromCartService, increaseQuantityService, decreaseQuantityService, getTotalService } from '../services/cartService';
+import {removeFromCartService, increaseQuantityService, decreaseQuantityService, getTotalService } from '../services/cartService';
 import '../assets/styles/cartpage.css';
 import  {useNavigate } from 'react-router-dom';
 

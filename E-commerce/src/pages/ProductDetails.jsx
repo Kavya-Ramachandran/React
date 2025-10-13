@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { CartContext } from "../context/CartContext";
 import { addToCartService } from "../services/cartService";
 import '../assets/styles/productdetail.css';
+import { STORAGE_KEYS } from "../constants/api";
 
 const ProductDetails = () => {
     const { id } = useParams();
@@ -15,7 +16,7 @@ const ProductDetails = () => {
 
     if (!product) return <p>Product not found!</p>;
 
-    const userId=sessionStorage.getItem("userId");
+    const userId=sessionStorage.getItem(STORAGE_KEYS.USER_ID);
    
     const handleAddToCart = () => {
          if(!userId){
