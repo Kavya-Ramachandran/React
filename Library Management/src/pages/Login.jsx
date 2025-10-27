@@ -1,29 +1,30 @@
 import React, { useState } from "react";
-import api from "../api/axiosConfig";
+import { useDispatch, useSelector } from "react-redux";
+import { login } from "../features/auth/authSlice";
 import { useNavigate } from "react-router-dom";
 import "../assets/styles/login.css";
 
-const Login = () => {
+const LoginPage = () => {
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const dispatch = useDispatch();
   const navigate = useNavigate();
+  const { user, loading, error } = useSelector((state) => state.auth);
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    setError("");
 
-    try {
-      const res = await api.post("/api/login", { name, password });
-      const { token, role } = res.data;
-      localStorage.setItem("token", token);
-      localStorage.setItem("role", role);
-
-      if (role === "admin") navigate("/dashboard");
-      else navigate("/authors");
-    } catch (err) {
-      setError(err.response?.data?.message || "Login failed");
-    }
+     await dispatch(login({ name, password })).then((response)=>{
+      if(response.payload?.role?.trim()==="admin"){
+        navigate('/dashboard');
+        console.log("dashboard")
+      }
+      else{
+        navigate('/authors')
+        console.log("authors")
+      }
+    });
+    
   };
 
   return (
@@ -45,7 +46,7 @@ const Login = () => {
             onChange={(e) => setPassword(e.target.value)}
             required
           />
-          <button type="submit">Login</button>
+          <button type="submit" disabled={loading}>Login</button>
         </form>
         {error && <p className="error">{error}</p>}
       </div>
@@ -53,4 +54,4 @@ const Login = () => {
   );
 };
 
-export default Login;
+export default LoginPage;

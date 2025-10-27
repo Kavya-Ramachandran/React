@@ -1,30 +1,49 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import LayoutPage from './pages/LayoutPage';
 import CartPages from './pages/CartPages';
-import ProductDetails from './pages/ProductDetails';
-import Login from './pages/Login';
-import Signup from './pages/Signup';
 import HomePage from './pages/Homepage';
-import PlaceOrder from './pages/PlaceOrder';
-
+import SignupPage from './pages/Signup';
+import LoginPage from './pages/Login';
+import ProductDetailsPage from './pages/ProductDetails';
+import PlaceOrderPage from './pages/PlaceOrder';
+import HeaderPage from './components/HeaderPage';
+import UnAuthorized from './pages/Unauthorized';
+import PrivateRoute from './components/PrivateRoute';
+const ProductDetails = lazy(() => import('./pages/ProductDetails'))
 function App() {
   return (
     <Router>
+      <HeaderPage />
       <Routes>
-        <Route path="/" element={<LayoutPage />}>
-          <Route index element={<HomePage />} />
-          <Route path="cart" element={<CartPages />} />
-          <Route path="product/:id" element={<ProductDetails />} />
-          <Route path='/placeorder' element={<PlaceOrder/>}/>
-          
-        </Route>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/unauthorized" element={<UnAuthorized />} />
+        <Route path="/" element={<HomePage />} />
+        <Route path="/product/:id" element={<ProductDetailsPage />} />
 
-        <Route path="login" element={<Login />} />
-        <Route path="signup" element={<Signup />} />
+        <Route 
+          path="/cart" 
+          element={
+            <PrivateRoute>
+              <CartPages />
+            </PrivateRoute>
+          } 
+        />
+        <Route 
+          path="/placeorder" 
+          element={
+            <PrivateRoute>
+              <PlaceOrderPage />
+            </PrivateRoute>
+          } 
+        />     
+        <Route path="/not-authorized" element={<UnAuthorized />} />
+
       </Routes>
     </Router>
   );
 }
 
 export default App;
+
+
