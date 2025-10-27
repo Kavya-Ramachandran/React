@@ -1,65 +1,58 @@
-import React, { useState, useEffect } from "react";
-import api from "../api/axiosConfig";
-import page from '../assets/styles/page.css'
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchAuthors,
+  createAuthorThunk,
+  updateAuthorThunk,
+  deleteAuthorThunk,
+} from "../features/authors/authorsSlice";
+import "../assets/styles/page.css";
+import { ROLE } from "../constants/stoargeValue";
+import { AUTHOR_MESSAGES } from "../constants/authorConstants";
+import AuthorForm from "../components/authors/AuthorForm";
+import AuthorsTable from "../components/authors/AuthorTable";
 
-const Authors = () => {
-  const [authors, setAuthors] = useState([]);
-  const [loading, setLoading] = useState(true);
+const AuthorsPage = () => {
+  const dispatch = useDispatch();
+  const { authors, loading } = useSelector((state) => state.authors);
+
   const [formData, setFormData] = useState({ name: "", bio: "" });
   const [editingId, setEditingId] = useState(null);
   const [errorMsg, setErrorMsg] = useState("");
 
-  const fetchAuthors = async () => {
-    setLoading(true);
-    try {
-      const res = await api.get("/authors");
-      setAuthors(res.data);
-    } catch (err) {
-      console.error("Failed to fetch authors:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchAuthors();
-  }, []);
+    dispatch(fetchAuthors());
+  }, [dispatch]);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
-    setErrorMsg(""); 
+    setErrorMsg("");
   };
 
   const validateAuthorName = () => {
-    const duplicate = authors.find(
+    const duplicate = authors?.find(
       (a) =>
         a.name.trim().toLowerCase() === formData.name.trim().toLowerCase() &&
         a._id !== editingId
     );
-
     if (duplicate) {
-      setErrorMsg("This author name already exists!");
+      setErrorMsg(AUTHOR_MESSAGES.DUPLICATE_NAME);
       return false;
     }
     return true;
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     if (!validateAuthorName()) return;
 
-    try {
-      if (editingId) {
-        await api.put(`/authors/${editingId}`, formData);
-        setEditingId(null);
-      } else {
-        await api.post("/authors", formData);
-      }
-      setFormData({ name: "", bio: "" });
-      fetchAuthors();
-    } catch (err) {
-      console.error("Error saving author:", err);
+    if (editingId) {
+      dispatch(updateAuthorThunk({ id: editingId, data: formData }));
+      setEditingId(null);
+    } else {
+      dispatch(createAuthorThunk(formData));
     }
+    setFormData({ name: "", bio: "" });
   };
 
   const handleEdit = (author) => {
@@ -68,71 +61,34 @@ const Authors = () => {
     setErrorMsg("");
   };
 
-  const handleDelete = async (id) => {
-    try {
-      await api.delete(`/authors/${id}`);
-      fetchAuthors();
-    } catch (err) {
-      console.error("Error deleting author:", err);
+  const handleDelete = (id) => {
+    if (window.confirm(AUTHOR_MESSAGES.CONFIRM_DELETE)) {
+      dispatch(deleteAuthorThunk(id));
     }
   };
 
-  if (loading) return <div className="page">Loading Authors...</div>;
+  if (loading) return <div className="page">{AUTHOR_MESSAGES.LOADING}</div>;
 
   return (
     <div className="page">
       <h2>Authors</h2>
-
-      <form onSubmit={handleSubmit} style={{ marginBottom: "20px" }}>
-        <input
-          type="text"
-          name="name"
-          placeholder="Author Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
+      {ROLE !== "student" && (
+        <AuthorForm
+          formData={formData}
+          handleChange={handleChange}
+          handleSubmit={handleSubmit}
+          errorMsg={errorMsg}
+          editingId={editingId}
         />
-        {errorMsg && (
-          <div style={{ color: "red", marginTop: "5px" }}>{errorMsg}</div>
-        )}
-        <input
-          type="text"
-          name="bio"
-          placeholder="Bio"
-          value={formData.bio}
-          onChange={handleChange}
-        />
-        <button type="submit">{editingId ? "Update" : "Create"}</button>
-      </form>
-
-      <table border="1" cellPadding="8">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Bio</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {authors.length === 0 && (
-            <tr>
-              <td colSpan="3">No authors found</td>
-            </tr>
-          )}
-          {authors.map((a) => (
-            <tr key={a._id}>
-              <td>{a.name}</td>
-              <td>{a.bio}</td>
-              <td>
-                <button onClick={() => handleEdit(a)}>Edit</button>
-                <button onClick={() => handleDelete(a._id)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      )}
+      <AuthorsTable
+        authors={authors}
+        handleEdit={handleEdit}
+        handleDelete={handleDelete}
+        role={ROLE}
+      />
     </div>
   );
 };
 
-export default Authors;
+export default AuthorsPage;

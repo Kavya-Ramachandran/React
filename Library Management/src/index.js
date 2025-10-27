@@ -1,12 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { AuthProvider } from "./context/AuthContext";
-import "./assets/styles/index.css";
+import { Provider } from "react-redux";
+import { store } from "./app/store";
 import { App } from "./app";
+import "./assets/styles/index.css";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
-  <AuthProvider>
+  <Provider store={store}>
     <App />
-  </AuthProvider>
+  </Provider>
 );

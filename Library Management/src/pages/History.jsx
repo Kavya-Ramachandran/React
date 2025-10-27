@@ -1,82 +1,69 @@
-import React, { useState, useEffect } from "react";
-import { createHistory, updateHistory, deleteHistory } from "../services/historyService";
-import api from "../api/axiosConfig";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  fetchHistory,
+  createHistory,
+  updateHistory,
+  deleteHistory,
+} from "../features/history/historySlice";
+import { fetchUsers } from "../features/users/usersSlice";
+import { fetchBooks } from "../features/books/booksSlice";
+import "../assets/styles/page.css";
 
-const History = () => {
-  const [historyRecords, setHistory] = useState([]);
-  const [users, setUsers] = useState([]);
-  const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(true);
+const HistoryPage = () => {
+  const dispatch = useDispatch();
+  const { historyRecords, loading } = useSelector((state) => state.history);
+  const { users } = useSelector((state) => state.users);
+  const { books } = useSelector((state) => state.books);
 
   const [formData, setFormData] = useState({
     user_id: "",
     book_id: "",
     borrowed_date: "",
     return_date: "",
-    status: ""
+    status: "",
   });
+
   const [editingId, setEditingId] = useState(null);
 
-  const fetchAll = async () => {
-    setLoading(true);
-    try {
-      const [histRes, usersRes, booksRes] = await Promise.all([
-        api.get("/history"),
-        api.get("/users"),
-        api.get("/books"),
-      ]);
-      setHistory(histRes.data);
-      setUsers(usersRes.data);
-      setBooks(booksRes.data);
-    } catch (err) {
-      console.error("Failed to fetch data:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchAll();
-  }, []);
+    dispatch(fetchHistory());
+    dispatch(fetchUsers());
+    dispatch(fetchBooks());
+  }, [dispatch]);
 
-  const handleChange = (e) =>
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
-    try {
-      if (editingId) {
-        await updateHistory(editingId, formData);
-      } else {
-        await createHistory(formData);
-      }
-      setFormData({ user_id: "", book_id: "", borrowed_date: "", return_date: "", status: "" });
+    if (editingId) {
+      dispatch(updateHistory({ id: editingId, data: formData }));
       setEditingId(null);
-      await fetchAll(); 
-    } catch (err) {
-      console.error("Failed to create/update history:", err);
+    } else {
+      dispatch(createHistory(formData));
     }
+    setFormData({
+      user_id: "",
+      book_id: "",
+      borrowed_date: "",
+      return_date: "",
+      status: "",
+    });
   };
-
 
   const handleEdit = (record) => {
     setEditingId(record._id);
     setFormData({
-      user_id: record.user_id,
-      book_id: record.book_id,
+      user_id: record.user_id || "",
+      book_id: record.book_id || "",
       borrowed_date: record.borrowed_date?.split("T")[0] || "",
       return_date: record.return_date?.split("T")[0] || "",
-      status: record.status
+      status: record.status || "",
     });
   };
 
-  const handleDelete = async (id) => {
-    try {
-      await deleteHistory(id);
-      await fetchAll(); 
-    } catch (err) {
-      console.error("Failed to delete history:", err);
-    }
+  const handleDelete = (id) => {
+    dispatch(deleteHistory(id));
   };
 
   if (loading) return <div className="page">Loading History...</div>;
@@ -84,15 +71,20 @@ const History = () => {
   return (
     <div className="page">
       <h2>History</h2>
+
       <form onSubmit={handleSubmit}>
         <select name="user_id" value={formData.user_id} onChange={handleChange} required>
           <option value="">Select User</option>
-          {users.map(u => <option key={u._id} value={u._id}>{u.name}</option>)}
+          {users?.map((u) => (
+            <option key={u._id} value={u._id}>{u.name}</option>
+          ))}
         </select>
 
         <select name="book_id" value={formData.book_id} onChange={handleChange} required>
           <option value="">Select Book</option>
-          {books.map(b => <option key={b._id} value={b._id}>{b.title}</option>)}
+          {books?.map((b) => (
+            <option key={b._id} value={b._id}>{b.title}</option>
+          ))}
         </select>
 
         <input type="date" name="borrowed_date" value={formData.borrowed_date} onChange={handleChange} required />
@@ -114,10 +106,10 @@ const History = () => {
           </tr>
         </thead>
         <tbody>
-          {historyRecords.map(h => (
+          {historyRecords?.map((h) => (
             <tr key={h._id}>
-              <td>{h.user_name}</td>
-              <td>{h.book_name}</td>
+              <td>{h.user_name || "Unknown"}</td>
+              <td>{h.book_name || "Unknown"}</td>
               <td>{h.borrowed_date?.split("T")[0]}</td>
               <td>{h.return_date?.split("T")[0] || "-"}</td>
               <td>{h.status}</td>
@@ -133,4 +125,4 @@ const History = () => {
   );
 };
 
-export default History;
+export default HistoryPage;
