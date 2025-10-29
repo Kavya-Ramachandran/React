@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchCategories, addCategory, editCategory, removeCategory } from "../features/categories/categoriesSlice";
 import "../assets/styles/page.css";
 import { ROLE } from "../constants/stoargeValue";
+import { checkPermissions } from "../utilities/checkPermissions";
 
 const CategoriesPage = () => {
   const dispatch = useDispatch();
