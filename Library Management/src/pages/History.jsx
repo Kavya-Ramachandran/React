@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
   fetchHistory,
@@ -8,23 +8,29 @@ import {
 } from "../features/history/historySlice";
 import { fetchUsers } from "../features/users/usersSlice";
 import { fetchBooks } from "../features/books/booksSlice";
-import "../assets/styles/page.css";
+import { Modal } from "bootstrap";
+import DeleteIcons from "../components/Icons/DeleteIcons";
+import EditIcons from "../components/Icons/EditIcons";
+import ReturnIcons from "../components/Icons/ReturnIcons";
+import { checkPermissions } from "../utilities/checkPermissions";
 
 const HistoryPage = () => {
   const dispatch = useDispatch();
   const { historyRecords, loading } = useSelector((state) => state.history);
   const { users } = useSelector((state) => state.users);
   const { books } = useSelector((state) => state.books);
+  const { user } = useSelector((state) => state.auth);
 
   const [formData, setFormData] = useState({
     user_id: "",
     book_id: "",
-    borrowed_date: "",
+    borrow_date: "",
     return_date: "",
-    status: "",
+    status: "borrowed",
   });
 
   const [editingId, setEditingId] = useState(null);
+  const modalRef = useRef(null);
 
   useEffect(() => {
     dispatch(fetchHistory());
@@ -32,23 +38,35 @@ const HistoryPage = () => {
     dispatch(fetchBooks());
   }, [dispatch]);
 
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+
+  const openModal = () => {
+    const modal = new Modal(modalRef.current);
+    modal.show();
+  };
+
+  const closeModal = () => {
+    const modal = Modal.getInstance(modalRef.current);
+    if (modal) modal.hide();
+    setEditingId(null);
+    setFormData({
+      user_id: "",
+      book_id: "",
+      borrow_date: "",
+      return_date: "",
+      status: "borrowed",
+    });
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (editingId) {
       dispatch(updateHistory({ id: editingId, data: formData }));
-      setEditingId(null);
     } else {
       dispatch(createHistory(formData));
     }
-    setFormData({
-      user_id: "",
-      book_id: "",
-      borrowed_date: "",
-      return_date: "",
-      status: "",
-    });
+    closeModal();
   };
 
   const handleEdit = (record) => {
@@ -56,46 +74,168 @@ const HistoryPage = () => {
     setFormData({
       user_id: record.user_id || "",
       book_id: record.book_id || "",
-      borrowed_date: record.borrowed_date?.split("T")[0] || "",
+      borrow_date: record.borrow_date?.split("T")[0] || "",
       return_date: record.return_date?.split("T")[0] || "",
-      status: record.status || "",
+      status: record.status || "borrowed",
     });
+    openModal();
   };
 
   const handleDelete = (id) => {
     dispatch(deleteHistory(id));
   };
 
+  const handleReturned = (record) => {
+    dispatch(
+      updateHistory({
+        id: record._id,
+        data: { status: "returned", return_date: new Date() },
+      })
+    );
+  };
+
   if (loading) return <div className="page">Loading History...</div>;
 
   return (
-    <div className="page">
-      <h2>History</h2>
+    <div className="container mt-4">
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <h2 className="m-0">Borrowed & Returned</h2>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={() => {
+            setEditingId(null);
+            setFormData({
+              user_id: "",
+              book_id: "",
+              borrow_date: "",
+              return_date: "",
+              status: "borrowed",
+            });
+            openModal();
+          }}
+        >
+          + Add Borrow
+        </button>
+      </div>
 
-      <form onSubmit={handleSubmit}>
-        <select name="user_id" value={formData.user_id} onChange={handleChange} required>
-          <option value="">Select User</option>
-          {users?.map((u) => (
-            <option key={u._id} value={u._id}>{u.name}</option>
-          ))}
-        </select>
+      {/* Bootstrap Modal */}
+      <div
+        className="modal fade"
+        ref={modalRef}
+        tabIndex="-1"
+        aria-labelledby="historyModalLabel"
+        aria-hidden="true"
+      >
+        <div className="modal-dialog modal-dialog-centered">
+          <div className="modal-content">
+            <div className="modal-header">
+              <h5 className="modal-title" id="historyModalLabel">
+                {editingId ? "Update Borrow" : "New Borrow"}
+              </h5>
+              <button
+                type="button"
+                className="btn-close"
+                onClick={closeModal}
+              ></button>
+            </div>
+            <div className="modal-body">
+              <form onSubmit={handleSubmit}>
+                <div className="mb-3">
+                  <label className="form-label">User</label>
+                  <select
+                    name="user_id"
+                    value={formData.user_id}
+                    onChange={handleChange}
+                    className="form-select"
+                    required
+                  >
+                    <option value="">Select User</option>
+                    {users?.map((u) => (
+                      <option key={u._id} value={u._id}>
+                        {u.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-        <select name="book_id" value={formData.book_id} onChange={handleChange} required>
-          <option value="">Select Book</option>
-          {books?.map((b) => (
-            <option key={b._id} value={b._id}>{b.title}</option>
-          ))}
-        </select>
+                <div className="mb-3">
+                  <label className="form-label">Book</label>
+                  <select
+                    name="book_id"
+                    value={formData.book_id}
+                    onChange={handleChange}
+                    className="form-select"
+                    required
+                  >
+                    <option value="">Select Book</option>
+                    {books?.map((b) => (
+                      <option key={b._id} value={b._id}>
+                        {b.title}
+                      </option>
+                    ))}
+                  </select>
+                </div>
 
-        <input type="date" name="borrowed_date" value={formData.borrowed_date} onChange={handleChange} required />
-        <input type="date" name="return_date" value={formData.return_date} onChange={handleChange} />
-        <input placeholder="Status" name="status" value={formData.status} onChange={handleChange} required />
+                <div className="mb-3">
+                  <label className="form-label">Borrowed Date</label>
+                  <input
+                    type="date"
+                    name="borrow_date"
+                    value={formData.borrow_date}
+                    onChange={handleChange}
+                    className="form-control"
+                    required
+                  />
+                </div>
 
-        <button type="submit">{editingId ? "Update" : "Create"}</button>
-      </form>
+                <div className="mb-3">
+                  <label className="form-label">Return Date</label>
+                  <input
+                    type="date"
+                    name="return_date"
+                    value={formData.return_date}
+                    onChange={handleChange}
+                    className="form-control"
+                  />
+                </div>
 
-      <table border="1" cellPadding="8">
-        <thead>
+                {/* Hide status input for new record */}
+                {editingId && (
+                  <div className="mb-3">
+                    <label className="form-label">Status</label>
+                    <input
+                      type="text"
+                      name="status"
+                      value={formData.status}
+                      onChange={handleChange}
+                      className="form-control"
+                      required
+                    />
+                  </div>
+                )}
+
+                <div className="modal-footer">
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={closeModal}
+                  >
+                    Close
+                  </button>
+                  <button type="submit" className="btn btn-primary">
+                    {editingId ? "Update" : "Create"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* History Table */}
+      <table className="table table-bordered table-striped">
+        <thead className="table-light">
           <tr>
             <th>User</th>
             <th>Book</th>
@@ -106,22 +246,36 @@ const HistoryPage = () => {
           </tr>
         </thead>
         <tbody>
-          {historyRecords?.map((h) => (
-            <tr key={h._id}>
-              <td>{h.user_name || "Unknown"}</td>
-              <td>{h.book_name || "Unknown"}</td>
-              <td>{h.borrowed_date?.split("T")[0]}</td>
-              <td>{h.return_date?.split("T")[0] || "-"}</td>
-              <td>{h.status}</td>
-              <td>
-                <button onClick={() => handleEdit(h)}>Edit</button>
-                <button onClick={() => handleDelete(h._id)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+  {historyRecords?.map((h) => (
+    <tr key={h._id}>
+      <td>{h.user?.name || "Unknown"}</td>
+      <td>{h.book?.title || "Unknown"}</td>
+      <td>{h.borrow_date?.split("T")[0]}</td>
+      <td>{h.return_date?.split("T")[0] || "-"}</td>
+      <td>{h.status}</td>
+      <td>
+        
+        {(user.role === "admin" ||
+          (user.role === "staff" && h.user?.role === "student")) && (
+          <EditIcons handleEdit={() => handleEdit(h)} items={h} />
+        )}
+
+        {user.role === "admin" && checkPermissions("delete") && (
+          <DeleteIcons handleDelete={() => handleDelete(h._id)} id={h._id} />
+        )}
+
+        {h.status === "borrowed" &&
+          (user.role === "admin" ||
+            (user.role === "staff" && h.user?.role === "student")) && (
+            <ReturnIcons handleReturned={()=>handleReturned(h)}/>
+          )}
+      </td>
+    </tr>
+  ))}
+</tbody>
+
+    </table>
+    </div >
   );
 };
 

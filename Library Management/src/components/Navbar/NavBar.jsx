@@ -31,7 +31,7 @@ const Navbar = () => {
             {role === "admin" && (
               <>
                 <li><Link to="/dashboard">Dashboard</Link></li>
-                <li><Link to="/roles">Roles</Link></li>
+                {/* <li><Link to="/roles">Roles</Link></li> */}
               </>
             )}
             {(role === "admin" || role === "staff") && <li><Link to="/users">Users</Link></li>}

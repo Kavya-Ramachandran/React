@@ -12,25 +12,32 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@babel/core": "^7.28.4",
-    "@babel/preset-env": "^7.28.3",
-    "@babel/preset-react": "^7.27.1",
+    "@popperjs/core": "^2.11.8",
     "@reduxjs/toolkit": "^2.9.2",
     "axios": "^1.12.2",
-    "babel-loader": "^10.0.0",
-    "html-webpack-plugin": "^5.6.4",
+    "bootstrap": "^5.3.8",
     "jwt-decode": "^4.0.0",
     "react": "^19.1.1",
+    "react-bootstrap": "^2.10.10",
     "react-dom": "^19.1.1",
     "react-redux": "^9.2.0",
     "react-router-dom": "^7.9.1",
-    "redux-thunk": "^3.1.0",
-    "webpack": "^5.101.3",
-    "webpack-cli": "^6.0.1"
+    "redux-thunk": "^3.1.0"
   },
   "devDependencies": {
+    "@babel/core": "^7.28.5",
+    "@babel/preset-env": "^7.28.5",
+    "@babel/preset-react": "^7.28.5",
+    "autoprefixer": "^10.4.21",
+    "babel-loader": "^10.0.0",
     "css-loader": "^7.1.2",
+    "html-webpack-plugin": "^5.6.4",
+    "postcss-loader": "^8.2.0",
+    "sass": "^1.93.2",
+    "sass-loader": "^16.0.6",
     "style-loader": "^4.0.0",
+    "webpack": "^5.102.1",
+    "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^5.2.2"
   }
 }

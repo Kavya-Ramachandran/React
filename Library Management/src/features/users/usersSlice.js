@@ -1,28 +1,36 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { getUsers, createUser, updateUser, deleteUser } from "./userService";
+import { getUsers, createUser, updateUser, deleteUser ,getUserHistory} from "./userService";
 
-export const fetchUsers = createAsyncThunk("users/fetchUsers", async () => {
+export const fetchUsers = createAsyncThunk("/users/fetchUsers", async () => {
   return await getUsers();
 });
 
-export const addUser = createAsyncThunk("users/addUser", async (data) => {
-  return await createUser(data);
+export const addUser = createAsyncThunk("/users/addUser", async (data, { dispatch }) => {
+  return await createUser(data, dispatch);
 });
 
-export const editUser = createAsyncThunk("users/editUser", async ({ id, data }) => {
-  return await updateUser({ id, data });
+export const editUser = createAsyncThunk("/users/editUser", async ({ id, data }, { dispatch }) => {
+  return await updateUser({ id, data }, dispatch);
 });
 
-export const removeUser = createAsyncThunk("users/removeUser", async (id) => {
-  return await deleteUser(id);
+export const removeUser = createAsyncThunk("/users/removeUser", async (id, { dispatch }) => {
+  return await deleteUser(id, dispatch);
 });
 
+
+export const fetchUserHistory = createAsyncThunk(
+  "users/fetchUserHistory",
+  async (userId) => {
+    return await getUserHistory(userId);
+  }
+);
 const usersSlice = createSlice({
   name: "users",
   initialState: {
     users: [],
     loading: false,
     error: null,
+    userHistory: {},
   },
   reducers: {},
   extraReducers: (builder) => {
@@ -32,21 +40,31 @@ const usersSlice = createSlice({
       .addCase(fetchUsers.rejected, (state, action) => { state.loading = false; state.error = action.error.message; })
 
       .addCase(addUser.pending, (state) => { state.loading = true; state.error = null; })
-      .addCase(addUser.fulfilled, (state, action) => { state.loading = false; state.users.push(action.payload); })
+      .addCase(addUser.fulfilled, (state, action) => { state.loading = false; })
       .addCase(addUser.rejected, (state, action) => { state.loading = false; state.error = action.error.message; })
 
       .addCase(editUser.pending, (state) => { state.loading = true; state.error = null; })
       .addCase(editUser.fulfilled, (state, action) => {
         state.loading = false;
-        const index = state.users.findIndex(u => u._id === action.payload._id);
-        if (index !== -1) state.users[index] = action.payload;
       })
       .addCase(editUser.rejected, (state, action) => { state.loading = false; state.error = action.error.message; })
 
       .addCase(removeUser.pending, (state) => { state.loading = true; state.error = null; })
       .addCase(removeUser.fulfilled, (state, action) => {
         state.loading = false;
-        state.users = state.users.filter(u => u._id !== action.payload._id);
+      })
+      .addCase(fetchUserHistory.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      
+      .addCase(fetchUserHistory.fulfilled, (state, action) => {
+        state.loading=false;
+        state.userHistory[action.meta.arg] = action.payload;
+      })
+      .addCase(fetchUserHistory.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || "Failed to fetch user history";
       })
       .addCase(removeUser.rejected, (state, action) => { state.loading = false; state.error = action.error.message; });
   }

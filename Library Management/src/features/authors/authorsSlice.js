@@ -1,28 +1,33 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { getAuthors, createAuthor, updateAuthor, deleteAuthor } from "./authorService";
+import { getAuthors, createAuthor, updateAuthor, deleteAuthor, getAuthorsById } from "./authorService";
 
 export const fetchAuthors = createAsyncThunk("authors/fetchAuthors", async () => {
   return await getAuthors();
 });
 
+export const fetchAuthorById = createAsyncThunk("authors/fetchById", async (id) => {
+  return await getAuthorsById(id);
+  
+});
+
 export const createAuthorThunk = createAsyncThunk(
   "authors/createAuthor",
-  async (authorData) => {
-    return await createAuthor(authorData);
+  async (authorData, { dispatch }) => {
+    return await createAuthor(authorData, dispatch);
   }
 );
 
 export const updateAuthorThunk = createAsyncThunk(
   "authors/updateAuthor",
-  async ({ id, data }) => {
-    return await updateAuthor(id, data);
+  async ({ id, data }, { dispatch }) => {
+    return await updateAuthor(id, data, dispatch);
   }
 );
 
 export const deleteAuthorThunk = createAsyncThunk(
   "authors/deleteAuthor",
-  async (id) => {
-    await deleteAuthor(id);
+  async (id, { dispatch }) => {
+    await deleteAuthor(id, dispatch);
     return id;
   }
 );
@@ -31,6 +36,7 @@ const authorsSlice = createSlice({
   name: "authors",
   initialState: {
     authors: [],
+    author: null, // ✅ for the selected author
     loading: false,
     error: null,
   },
@@ -43,6 +49,19 @@ const authorsSlice = createSlice({
         state.authors = action.payload;
       })
       .addCase(fetchAuthors.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      })
+      .addCase(fetchAuthorById.pending, (state) => {
+        state.loading = true;
+        state.author = null; 
+      })
+
+        .addCase(fetchAuthorById.fulfilled, (state, action) => {
+        state.loading = false;
+        state.author = action.payload; 
+      })
+      .addCase(fetchAuthorById.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       })
