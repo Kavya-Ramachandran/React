@@ -126,7 +126,6 @@ const AuthorsPage = () => {
         </tbody>
       </table>
 
-      {/* Bootstrap Modal */}
       <div
         className="modal fade"
         id="authorModal"

@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchCategories, addCategory, editCategory, removeCategory } from "../features/categories/categoriesSlice";
-import "../assets/styles/page.css";
-import { ROLE } from "../constants/stoargeValue";
-import { checkPermissions } from "../utilities/checkPermissions";
+import {
+  fetchCategories,
+  addCategory,
+  editCategory,
+  removeCategory,
+} from "../features/categories/categoriesSlice";
+import CategoriesTable from "../components/categories/CategoriesTable";
+import CategoriesModal from "../components/categories/CategoriesModal";
 
 const CategoriesPage = () => {
   const dispatch = useDispatch();
@@ -11,6 +15,7 @@ const CategoriesPage = () => {
 
   const [formData, setFormData] = useState({ name: "", description: "" });
   const [editingId, setEditingId] = useState(null);
+  const [showModal, setShowModal] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
@@ -41,17 +46,19 @@ const CategoriesPage = () => {
 
     if (editingId) {
       dispatch(editCategory({ id: editingId, category: formData }));
-      setEditingId(null);
     } else {
       dispatch(addCategory(formData));
     }
 
     setFormData({ name: "", description: "" });
+    setEditingId(null);
+    setShowModal(false);
   };
 
   const handleEdit = (category) => {
     setEditingId(category._id);
     setFormData({ name: category.name, description: category.description || "" });
+    setShowModal(true);
     setErrorMsg("");
   };
 
@@ -61,59 +68,40 @@ const CategoriesPage = () => {
     }
   };
 
+  const openModal = () => {
+    setFormData({ name: "", description: "" });
+    setEditingId(null);
+    setShowModal(true);
+    setErrorMsg("");
+  };
+
+  const closeModal = () => setShowModal(false);
+
   if (loading) return <div className="page">Loading Categories...</div>;
 
   return (
-    <div className="page">
-      <h2>Categories</h2>
+    <div className="container mt-4">
+      <div className="d-flex justify-content-between align-items-center mb-3">
+        <h2>Categories</h2>
+        <button className="btn btn-primary" onClick={openModal}>
+          + Add Category
+        </button>
+      </div>
 
-    
-      {ROLE !== "student" && <form onSubmit={handleSubmit}>
-        <input
-          name="name"
-          placeholder="Category Name"
-          value={formData.name}
-          onChange={handleChange}
-          required
-        />
-        {errorMsg && <div style={{ color: "red" }}>{errorMsg}</div>}
-        <input
-          name="description"
-          placeholder="Description"
-          value={formData.description}
-          onChange={handleChange}
-        />
-        <button type="submit">{editingId ? "Update" : "Create"}</button>
-      </form>}
+      <CategoriesModal
+        show={showModal}
+        handleClose={closeModal}
+        formData={formData}
+        setFormData={setFormData}
+        handleSubmit={handleSubmit}
+        errorMsg={errorMsg}
+      />
 
-    
-      <table border="1" cellPadding="8">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Description</th>
-            {ROLE !== "student" && <th>Actions</th>}
-          </tr>
-        </thead>
-        <tbody>
-          {categories.length === 0 ? (
-            <tr>
-              <td colSpan="3">No categories found</td>
-            </tr>
-          ) : (
-            categories.map((c, index) => (
-              <tr key={c._id || index}>
-                <td>{c.name}</td>
-                <td>{c.description || "-"}</td>
-                {ROLE !== "student" && <td>
-                  <button onClick={() => handleEdit(c)}>Edit</button>
-                  {checkPermissions("delete") &&<button onClick={() => handleDelete(c._id)}>Delete</button>}
-                </td>}
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+      <CategoriesTable
+        categories={categories}
+        onEdit={handleEdit}
+        onDelete={handleDelete}
+      />
     </div>
   );
 };
